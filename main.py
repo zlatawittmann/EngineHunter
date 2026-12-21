@@ -68,6 +68,9 @@ def save_seen(seen_set):
 
 
 def send_telegram(text):
+    if not BOT_TOKEN or not CHAT_ID:
+        print("BOT_TOKEN oder CHAT_ID nicht gesetzt – Telegram übersprungen")
+        return False
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
@@ -78,6 +81,8 @@ def send_telegram(text):
     resp = requests.post(url, json=payload, timeout=15)
     if resp.status_code != 200:
         print(f"Telegram Fehler: {resp.status_code} - {resp.text}")
+        return False
+    return True
 
 
 def is_relevant(title: str) -> bool:
@@ -147,8 +152,6 @@ def main():
         if job["id"] in seen:
             continue
 
-        seen.add(job["id"])
-
         if is_relevant(job["title"]):
             loc_text = f" ({job['location']})" if job["location"] else ""
             msg = (
@@ -157,12 +160,14 @@ def main():
                 f"<b>Firma:</b> {job['company']}\n"
                 f"🔗 <a href='{job['link']}'>Auf LinkedIn öffnen</a>"
             )
-            send_telegram(msg)
-            sent_count += 1
-            time.sleep(0.5)  # Telegram Rate-Limit schonen
+            if send_telegram(msg):
+                seen.add(job["id"])
+                sent_count += 1
+                time.sleep(0.5)  # Telegram Rate-Limit schonen
 
-        save_seen(seen)
-        print(f"Neu gesendet: {sent_count}")
+    save_seen(seen)
+    print(f"Neu gesendet: {sent_count}")
 
-    if __name__ == "__main__":
-        main()
+
+if __name__ == "__main__":
+    main()
