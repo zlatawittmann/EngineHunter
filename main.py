@@ -4,10 +4,10 @@ import requests
 from bs4 import BeautifulSoup
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-CHAT_ID = os.getenv("596895787")
+CHAT_ID = os.getenv("CHAT_ID")
 SEEN_FILE = "seen_jobs.json"
 
-# KeyWords
+# Ключевые слова для твоей ниши
 KEYWORDS = ["devops", "docker", "media", "broadcast", "linux", "ffmpeg", "praktikum", "intern"]
 
 
@@ -24,7 +24,7 @@ def save_seen(seen_set):
 
 
 def send_telegram(text):
-    url = f"https://api.telegram.org/bot{9106162371:AAHCIHwUm7rODnG5QkK1OnfIfcMrgEfWqUY}/sendMessage"
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
         "text": text,
