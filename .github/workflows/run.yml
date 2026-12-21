@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# Verhindert parallele Läufe, die sich beim Push von seen_jobs.json
+# gegenseitig überschreiben würden (non-fast-forward)
+concurrency:
+  group: job-hunter-bot
+  cancel-in-progress: false
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
