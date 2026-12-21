@@ -157,4 +157,12 @@ def main():
                 f"<b>Firma:</b> {job['company']}\n"
                 f"🔗 <a href='{job['link']}'>Auf LinkedIn öffnen</a>"
             )
-            send_telegram(
+            send_telegram(msg)
+            sent_count += 1
+            time.sleep(0.5)  # Telegram Rate-Limit schonen
+
+        save_seen(seen)
+        print(f"Neu gesendet: {sent_count}")
+
+    if __name__ == "__main__":
+        main()
